@@ -72,6 +72,7 @@ export interface CreateAgentFromSessionInput {
   labels: Record<string, string>;
   metadata?: CreateAgentOptions["metadata"];
   env?: Record<string, string>;
+  unattended?: boolean;
   provisionalTitle: string | null;
   firstAgentContext: FirstAgentContext;
 }
@@ -242,7 +243,7 @@ async function resolveSessionCreateAgent(
     requestedMode: builtSessionConfig.modeId,
     providerOptions: builtSessionConfig.providerOptions,
     parent: null,
-    unattended: false,
+    unattended: input.unattended ?? false,
   });
   const sessionConfig: AgentSessionConfig = {
     ...builtSessionConfig,

@@ -1945,6 +1945,9 @@ export const CreateAgentRequestMessageSchema = z.object({
   // The created agent is a background agent. A workspace this request creates inherits it.
   // Omitted on agent-scoped creation, the caller agent's own value applies.
   background: z.boolean().optional(),
+  // Request the provider's unattended mode (no permission prompts) when no
+  // explicit `config.modeId` is given. An explicit mode always wins.
+  unattended: z.boolean().optional(),
   labels: z.record(z.string(), z.string()).default({}),
   metadata: EntityMetadataSchema.optional(),
   requestId: z.string(),

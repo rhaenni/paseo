@@ -288,6 +288,8 @@ export interface PaseoAgentCreateOptions {
    * background too. With a parent and no value, the parent's own background applies.
    */
   background?: CreateAgentRequestMessage["background"];
+  /** Use the provider's unattended mode when `config.modeId` is unset. */
+  unattended?: CreateAgentRequestMessage["unattended"];
   requestId?: string;
   labels?: Record<string, string>;
   /** Data plugins store on the agent: JSON values under keys such as `"linear.issue"`. */
