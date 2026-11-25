@@ -4,6 +4,14 @@ Paseo is a mobile app for monitoring and controlling your local AI coding agents
 
 **Supported agents:** Claude Code, Codex, GitHub Copilot, OpenCode, and Pi.
 
+## Starting work in the primary checkout
+
+- On `main` in the primary checkout, run `git pull --no-rebase --ff --no-edit origin main` before editing.
+- If local edits would block the pull, stash them with `git stash push -u`. After merging, apply that stash with
+  `git stash apply --index <stash>` and drop that stash after verifying the edits are restored.
+- Resolve routine merge and stash conflicts yourself, preserving both sets of changes. Ask only when a safe resolution
+  requires deciding which changes to keep.
+
 ## Repository map
 
 This is an npm workspace monorepo:
