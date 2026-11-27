@@ -265,6 +265,15 @@ export const SHERPA_ONNX_MODEL_CATALOG = {
     engine: PARAKEET_INT8_ENGINE,
     defaultFor: "stt",
   },
+  "parakeet-unified-en-0.6b-int8": {
+    kind: "stt-offline",
+    label: "Parakeet Unified",
+    description: "NVIDIA's newest English Parakeet: one model for dictation and live speech.",
+    languages: ["en"],
+    downloadSizeBytes: 501_350_460,
+    ...releaseArchive("asr-models", "sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming"),
+    engine: PARAKEET_INT8_ENGINE,
+  },
   "parakeet-tdt-110m-en-int8": {
     kind: "stt-offline",
     label: "Parakeet Small",
